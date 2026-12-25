@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop catalog: order on WhatsApp</title>
+  <meta name="description" content="Browse the menu, build your order and send it on WhatsApp.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><div><h1 id="shopName"></h1><small id="tagline"></small></div><button id="lang" type="button">العربية</button></header>
+  <main>
+    <div class="toolbar">
+      <input id="search" type="search" data-ph="search">
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p id="empty" class="muted" hidden data-t="none"></p>
+  </main>
+  <div class="bar" id="bar" hidden><span id="barText"></span><button id="open" type="button" data-t="review"></button></div>
+
+  <dialog id="dlg">
+    <h2 data-t="yourOrder"></h2>
+    <ul class="lines" id="lines"></ul>
+    <fieldset class="seg">
+      <label><input type="radio" name="how" value="pickup" checked> <span data-t="pickup"></span></label>
+      <label><input type="radio" name="how" value="delivery"> <span data-t="delivery"></span></label>
+    </fieldset>
+    <label class="field"><span data-t="name"></span><input id="cname" autocomplete="name"></label>
+    <label class="field"><span data-t="area"></span><input id="carea" autocomplete="address-level2"></label>
+    <label class="field"><span data-t="notes"></span><input id="cnotes"></label>
+    <p id="sum" class="muted"></p>
+    <div class="actions"><a id="send" class="primary wa" target="_blank" rel="noopener" data-t="send"></a><button type="button" id="close" data-t="close"></button></div>
+  </dialog>
+
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/whatsapp-catalog-order">Make your own catalog</a> · MIT</footer>
+  <script src="shop.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

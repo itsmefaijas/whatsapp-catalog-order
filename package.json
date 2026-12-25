@@ -1,0 +1,1 @@
+{ "name": "whatsapp-catalog-order", "version": "1.0.0", "description": "Static shop catalog that sends orders to WhatsApp", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "scripts": { "test": "node --test" } }
