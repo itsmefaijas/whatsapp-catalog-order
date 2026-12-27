@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your WhatsApp catalog: shop.js builder</title>
+  <meta name="description" content="Fill in your shop details and products, check them, and download shop.js for your own free WhatsApp order catalog.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A1A2F">
+  <meta name="color-scheme" content="light dark">
+</head>
+<body>
+  <header class="top"><div><h1>Make your catalog</h1><small>Fill in your shop, download shop.js, put it in your copy of this project</small></div></header>
+  <main class="builder">
+    <section class="card">
+      <h2>1. Your shop</h2>
+      <label class="field"><span>Shop name (English)</span><input id="nameEn" value="My Shop"></label>
+      <label class="field"><span>Shop name (Arabic)</span><input id="nameAr" dir="rtl" value="متجري"></label>
+      <label class="field"><span>Short line under the name (English)</span><input id="tagEn" value="Order on WhatsApp"></label>
+      <label class="field"><span>Short line (Arabic)</span><input id="tagAr" dir="rtl" value="اطلب عبر واتساب"></label>
+      <label class="field"><span>WhatsApp number with country code, digits only (Oman 968…, UAE 971…)</span><input id="wa" inputmode="numeric" placeholder="96890000000"></label>
+      <div class="row2">
+        <label class="field"><span>Currency</span><select id="cur"><option value="OMR|3">OMR</option><option value="AED|2">AED</option><option value="SAR|2">SAR</option><option value="QAR|2">QAR</option><option value="BHD|3">BHD</option><option value="KWD|3">KWD</option><option value="INR|2">INR</option></select></label>
+        <label class="field"><span>VAT %</span><input id="vat" type="number" min="0" max="30" value="5"></label>
+      </div>
+      <label class="field"><span><input id="incl" type="checkbox" checked> Prices already include VAT</span></label>
+      <div class="row2">
+        <label class="field"><span>Delivery fee</span><input id="fee" type="number" min="0" step="0.001" value="0.5"></label>
+        <label class="field"><span>Free delivery from (0 = never)</span><input id="freeFrom" type="number" min="0" step="0.001" value="5"></label>
+      </div>
+      <label class="field"><span>Smallest order for delivery (0 = any)</span><input id="minDel" type="number" min="0" step="0.001" value="0"></label>
+      <label class="field"><span>Promo codes, one per line: CODE, percent or amount, minimum order (optional)</span><textarea id="promos" placeholder="EID10, 10%&#10;WELCOME, 0.500, 3"></textarea></label>
+    </section>
+    <section class="card">
+      <h2>2. Products</h2>
+      <p class="muted">One product per line: category, English name, Arabic name, price, emoji (optional), sold out (optional, write yes). You can paste from Excel saved as CSV.</p>
+      <textarea id="csv">category,name_en,name_ar,price,emoji,sold_out
+Bread,French baguette,خبز فرنسي,0.300,🥖
+Sweets,Date cake slice,شريحة كيك التمر,1.200,🍰
+Drinks,Karak tea,شاي كرك,0.500,☕</textarea>
+      <ul id="errs" class="bad"></ul>
+      <p id="count" class="muted"></p>
+    </section>
+    <section class="card">
+      <h2>3. Download</h2>
+      <div class="actions"><button type="button" class="primary" id="dl">Download shop.js</button><button type="button" id="copy">Copy</button></div>
+      <ol class="muted">
+        <li>On GitHub, open this project and press <b>Use this template</b> (or Fork).</li>
+        <li>In your copy, replace <code>shop.js</code> with the file you downloaded.</li>
+        <li>Settings → Pages → Deploy from branch → <code>main</code>, root. Your catalog appears at your own github.io address.</li>
+      </ol>
+      <pre id="out"></pre>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="./">See the sample catalog</a> · MIT</footer>
+  <script src="cart.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

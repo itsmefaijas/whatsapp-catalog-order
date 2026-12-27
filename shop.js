@@ -9,6 +9,8 @@ window.SHOP = {
   "pricesIncludeVat": true,
   "deliveryFee": 0.5,
   "freeDeliveryFrom": 5,
+  "minDeliveryOrder": 1,
+  "promos": { "FRESH10": { "percent": 10, "min": 3 } },
   "categories": [
     { "id": "bread", "en": "Bread", "ar": "خبز" },
     { "id": "sweets", "en": "Sweets", "ar": "حلويات" },
@@ -20,8 +22,8 @@ window.SHOP = {
     { "id": "p3", "cat": "bread", "emoji": "🥐", "price": 0.25, "en": "Butter croissant", "ar": "كرواسون بالزبدة" },
     { "id": "p4", "cat": "sweets", "emoji": "🍰", "price": 1.2, "en": "Date cake slice", "ar": "شريحة كيك التمر" },
     { "id": "p5", "cat": "sweets", "emoji": "🍪", "price": 0.8, "en": "Maamoul box (6)", "ar": "علبة معمول (6)" },
-    { "id": "p6", "cat": "sweets", "emoji": "🧁", "price": 0.6, "en": "Cardamom cupcake", "ar": "كب كيك بالهيل" },
-    { "id": "p7", "cat": "drinks", "emoji": "☕", "price": 0.5, "en": "Karak tea", "ar": "شاي كرك" },
+    { "id": "p6", "cat": "sweets", "emoji": "🧁", "price": 0.6, "en": "Cardamom cupcake", "ar": "كب كيك بالهيل", "soldOut": true },
+    { "id": "p7", "cat": "drinks", "emoji": "☕", "price": 0.5, "en": "Karak tea", "ar": "شاي كرك", "options": [{ "en": "Regular", "ar": "عادي", "price": 0.5 }, { "en": "Large", "ar": "كبير", "price": 0.8 }] },
     { "id": "p8", "cat": "drinks", "emoji": "🥤", "price": 0.7, "en": "Fresh lemon mint", "ar": "ليمون بالنعناع" }
   ]
 }

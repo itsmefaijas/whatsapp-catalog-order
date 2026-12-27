@@ -38,11 +38,18 @@
     <label class="field"><span data-t="name"></span><input id="cname" autocomplete="name"></label>
     <label class="field"><span data-t="area"></span><input id="carea" autocomplete="address-level2"></label>
     <label class="field"><span data-t="notes"></span><input id="cnotes"></label>
+    <div class="row2">
+      <label class="field"><span data-t="when"></span><select id="whenSel"><option value="asap"></option><option value="later"></option></select></label>
+      <label class="field"><span>&nbsp;</span><input id="whenTime" type="datetime-local" hidden></label>
+    </div>
+    <label class="field" id="promoWrap"><span data-t="promo"></span><input id="promo" autocomplete="off" autocapitalize="characters"></label>
+    <p id="promoMsg" class="muted" aria-live="polite"></p>
+    <p id="minMsg" class="bad" hidden></p>
     <p id="sum" class="muted"></p>
     <div class="actions"><a id="send" class="primary wa" target="_blank" rel="noopener" data-t="send"></a><button type="button" id="close" data-t="close"></button></div>
   </dialog>
 
-  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/whatsapp-catalog-order">Make your own catalog</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
+  <footer>Built by Faijas Thacharakkal · <a href="builder.html">Make your own catalog</a> · <a href="https://github.com/itsmefaijas/whatsapp-catalog-order">Source</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
   <script src="shop.js"></script>
   <script src="cart.js"></script>
   <script src="app.js"></script>
