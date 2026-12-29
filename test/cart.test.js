@@ -31,8 +31,8 @@ test('unknown products and zero quantities are ignored', () => {
 
 test('message and link', () => {
   const msg = C.message(shop, { p1: 2 }, { lang: 'en', delivery: true, customer: { name: 'Sara', area: 'Sohar' } });
-  assert.match(msg, /2 × French baguette = OMR 0\.600/);
-  assert.match(msg, /\*Total: OMR 1\.100\*/);
+  assert.match(msg, /2 × French baguette = RO 0\.600/);
+  assert.match(msg, /\*Total: RO 1\.100\*/);
   assert.match(msg, /Name: Sara/);
   const ar = C.message(shop, { p1: 2 }, { lang: 'ar', delivery: false, customer: {} });
   assert.match(ar, /خبز فرنسي/);
@@ -59,7 +59,7 @@ test('options, sold out, promo codes, minimum for delivery', () => {
 
 test('message with options, discount, reference and time', () => {
   const m = C.message(shop2, { 'p9:0': 1, p4: 2 }, { lang: 'en', delivery: false, promo: 'EID10', ref: '1227-4821', when: 'Today 7 pm' });
-  assert.match(m, /Order #1227-4821/); assert.match(m, /1 × Juice \(Small\) = OMR 0\.500/); assert.match(m, /Discount \(EID10\): −OMR 0\.290/); assert.match(m, /When: Today 7 pm/);
+  assert.match(m, /Order #1227-4821/); assert.match(m, /1 × Juice \(Small\) = RO 0\.500/); assert.match(m, /Discount \(EID10\): −RO 0\.290/); assert.match(m, /When: Today 7 pm/);
   assert.match(C.message(shop2, { p1: 1 }, { lang: 'ar', delivery: false, when: '' }), /الوقت: في أقرب وقت/);
   assert.equal(C.ref(new Date(2026, 11, 27), 0.4), '1227-4600');
 });

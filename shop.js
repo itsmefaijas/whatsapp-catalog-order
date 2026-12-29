@@ -3,7 +3,7 @@ window.SHOP = {
   "name": { "en": "Al Noor Fresh Bakery", "ar": "مخبز النور الطازج" },
   "tagline": { "en": "Fresh bread and sweets, ordered on WhatsApp", "ar": "خبز وحلويات طازجة، اطلب عبر واتساب" },
   "whatsapp": "96890000000",
-  "currency": "OMR",
+  "currency": "RO",
   "decimals": 3,
   "vatPercent": 5,
   "pricesIncludeVat": true,

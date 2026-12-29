@@ -39,7 +39,7 @@
     return { lines: lines, subtotal: sub, discount: discount, promo: pr, delivery: fee, vat: vat, total: total, belowMinimum: minDel > 0 && lines.length > 0 && sub - discount < minDel ? minDel - (sub - discount) : 0, count: lines.reduce(function (a, l) { return a + l.qty; }, 0) };
   }
 
-  function money(shop, minor) { return shop.currency + ' ' + fromMinor(minor, shop.decimals); }
+  function money(shop, minor) { return (shop.currency === 'OMR' ? 'RO' : shop.currency) + ' ' + fromMinor(minor, shop.decimals); }
 
   /** Build the WhatsApp order text. lang: 'en' | 'ar'. customer: { name, phone, area, notes }. */
   function message(shop, items, opts) {
